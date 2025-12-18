@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>K3 Capital Group Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        :root {
+            --kbs-primary: #1e293b;
+            --kbs-highlight: #0ea5e9;
+            --kbs-button-hover: #0369a1;
+
+            --randd-primary: #312e81;
+            --randd-highlight: #2dd4bf;
+            --randd-button-hover: #0d9488;
+            
+            --k3-primary: #111827;
+            --k3-highlight: #9ca3af;
+            --k3-button-hover: #374151;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        #app {
+            min-height: 100vh;
+            transition: background-color 0.3s ease;
+        }
+
+        /* Login Screen */
+        .login-screen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 1rem;
+        }
+        .login-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+            width: 100%;
+            max-width: 28rem;
+            padding: 2.5rem;
+        }
+        .login-card h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #111827;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+        .login-card p {
+            color: #4b5563;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+            color: #374151;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 0.625rem 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            box-sizing: border-box;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #0ea5e9;
+            box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.2);
+        }
+        .signin-btn {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            font-weight: 600;
+            color: white;
+            background-color: var(--k3-primary);
+            border: none;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        .signin-btn:hover { background-color: var(--k3-button-hover); }
+        .login-error {
+            color: #dc2626;
+            font-size: 0.875rem;
+            margin-top: 1rem;
+            text-align: center;
+            height: 1.25rem; /* Reserve space to prevent layout shift */
+        }
+
+
+        /* Dashboard */
+        .header {
+            color: white;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            padding: 0 2rem;
+        }
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 4.5rem;
+            max-width: 80rem;
+            margin: 0 auto;
+        }
+        .logout-btn {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 0.375rem;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        .logout-btn:hover { background-color: rgba(255, 255, 255, 0.2); }
+        .logout-btn i { margin-right: 0.5rem; }
+
+        .main-content {
+            padding: 2rem;
+            max-width: 80rem;
+            margin: 0 auto;
+        }
+        .welcome-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        .welcome-header p {
+            margin-top: 0.25rem;
+            color: #4b5563;
+            font-size: 1.125rem;
+        }
+
+        .content-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            margin-top: 2rem;
+            overflow: hidden;
+        }
+        .card-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .card-header h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+        .upload-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.625rem 1rem;
+            font-weight: 600;
+            color: white;
+            border: none;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        /* Document Table */
+        .table-wrapper {
+            overflow-x: auto;
+        }
+        .doc-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        .doc-table th, .doc-table td {
+            padding: 1rem 1.5rem;
+            white-space: nowrap;
+        }
+        .doc-table thead {
+            background-color: #f9fafb;
+        }
+        .doc-table th {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .doc-table tbody tr {
+            border-bottom: 1px solid #e5e7eb;
+            transition: background-color 0.15s ease;
+        }
+        .doc-table tbody tr:last-child {
+            border-bottom: none;
+        }
+        .doc-table tbody tr:hover {
+            background-color: #f9fafb;
+        }
+        .doc-table td {
+            font-size: 0.875rem;
+        }
+        .doc-table .file-name {
+            font-weight: 500;
+            color: #111827;
+        }
+        .doc-table .file-name i {
+            margin-right: 0.75rem;
+            color: #9ca3af;
+        }
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.625rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            border-radius: 9999px;
+        }
+        .status-badge i { margin-right: 0.5rem; }
+        .status-processing {
+            background-color: #fef9c3;
+            color: #854d0e;
+        }
+        .status-processed {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+        .empty-table-row td {
+            text-align: center;
+            padding: 3rem 1.5rem;
+            color: #6b7280;
+        }
+        .hidden { display: none; }
+    </style>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="app">
+        <!-- App content is rendered here by JavaScript -->
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const app = document.getElementById('app');
+        
+        // --- SIMULATED DATABASE ---
+        const fakeDatabase = {
+            brands: {
+                kbs: {
+                    id: 'kbs',
+                    name: 'KBS Corporate',
+                    logo: 'assets/kbs-logo.png',
+                    primaryColor: '#005ea5',
+                    highlightColor: '#007bff',
+                    buttonHoverColor: '#004a8f',
+                    welcomeMessage: 'Welcome to the KBS Corporate Client Portal',
+                },
+                randd: {
+                    id: 'randd',
+                    name: 'randd',
+                    logo: 'assets/randd-logo.png',
+                    primaryColor: '#5c2d91',
+                    highlightColor: '#8a4de5',
+                    buttonHoverColor: '#4a2474',
+                    welcomeMessage: 'Welcome to the randd R&D Tax Credits Portal',
+                },
+                k3: {
+                    id: 'k3',
+                    name: 'K3 Capital',
+                    logo: 'assets/k3-logo.png',
+                    primaryColor: '#2c3e50',
+                    highlightColor: '#4e5d72',
+                    buttonHoverColor: '#1a2533',
+                    welcomeMessage: 'Welcome to the K3 Capital Group Portal',
+                }
+            },
+            users: [
+                { 
+                    id: 'kbs_client', 
+                    email: 'andy@kbs.org', 
+                    password: 'apple111', 
+                    role: 'client', 
+                    brandId: 'kbs',
+                    name: 'Andy Smith (KBS Client)',
+                    documents: [
+                        { id: 1, name: 'invoice_acme_corp.pdf', status: 'Processed', uploadDate: '2023-10-15', extractedData: { vendorName: 'Acme Corp', invoiceTotal: '$5,430.10' } },
+                        { id: 2, name: 'financials_q3.xlsx', status: 'Processed', uploadDate: '2023-09-28', extractedData: { vendorName: 'Stark Industries', invoiceTotal: '$12,800.00' } },
+                    ]
+                },
+                { 
+                    id: 'randd_client', 
+                    email: 'john@randd.org', 
+                    password: 'orange222', 
+                    role: 'client', 
+                    brandId: 'randd',
+                    name: 'John Doe (randd Client)',
+                    documents: [
+                        { id: 3, name: 'project_costs_fy23.csv', status: 'Processed', uploadDate: '2023-11-01', extractedData: { vendorName: 'Cyberdyne Systems', invoiceTotal: '$2,150.50' } },
+                    ]
+                },
+                { 
+                    id: 'admin', 
+                    email: 'admin@k3capital.org', 
+                    password: 'admin123', 
+                    role: 'administrator', 
+                    brandId: 'k3',
+                    name: 'Admin User',
+                    documents: [] 
+                },
+            ],
+        };
+
+        // --- STATE MANAGEMENT ---
+        let currentUser = null;
+        let clientDocuments = []; // Used for client-side state changes like new uploads
+
+        // --- EVENT HANDLERS ---
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const errorEl = document.getElementById('loginError');
+
+            const foundUser = fakeDatabase.users.find(
+                user => user.email === email && user.password === password
+            );
+
+            if (foundUser) {
+                currentUser = foundUser;
+                if (currentUser.role === 'client') {
+                    // Deep copy documents to prevent modifying the "database" during simulated uploads
+                    clientDocuments = JSON.parse(JSON.stringify(currentUser.documents));
+                }
+                renderApp();
+            } else {
+                errorEl.textContent = 'Invalid credentials, please try again.';
+            }
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            clientDocuments = [];
+            renderApp();
+        }
+
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file || currentUser.role !== 'client') return;
+
+            const newDocument = {
+                id: Date.now(),
+                name: file.name,
+                status: 'Processing',
+                uploadDate: new Date().toISOString().split('T')[0],
+            };
+            
+            clientDocuments.unshift(newDocument); // Add to the top of the list
+            renderDashboard(); // Re-render dashboard with new processing file
+
+            // Simulate AI processing
+            setTimeout(() => {
+                const docIndex = clientDocuments.findIndex(doc => doc.id === newDocument.id);
+                if (docIndex !== -1) {
+                    clientDocuments[docIndex].status = 'Processed';
+                    clientDocuments[docIndex].extractedData = {
+                        vendorName: 'Simulated Corp',
+                        invoiceTotal: `$${(Math.random() * 2000 + 500).toFixed(2)}`,
+                    };
+                    renderDashboard(); // Re-render again with processed data
+                }
+            }, 2000);
+        }
+
+        // --- RENDERING LOGIC ---
+        function renderLoginScreen() {
+            app.innerHTML = `
+                <div class="login-screen">
+                    <div class="login-card">
+                        <div style="text-align: center; margin-bottom: 1.5rem;">
+                            <img src="assets/k3-logo.png" alt="K3 Capital Logo" style="height: 40px;">
+                        </div>
+                        <h1>K3 Capital Group Portal</h1>
+                        <p>Sign in to your secure client or admin dashboard.</p>
+                        <form id="loginForm">
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" required value="andy@kbs.org">
+                            </div>
+                            <div class="form-group">
+                                <label for="password">Password</label>
+                                <input type="password" id="password" required value="apple111">
+                            </div>
+                            <button type="submit" class="signin-btn">Sign In</button>
+                            <p id="loginError" class="login-error"></p>
+                        </form>
+                    </div>
+                </div>
+            `;
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+        }
+        
+        function renderDocumentTable(documents, isAdminView = false) {
+            if (documents.length === 0) {
+                const colSpan = isAdminView ? 6 : 5;
+                return `
+                    <tr class="empty-table-row">
+                        <td colspan="${colSpan}">No documents found.</td>
+                    </tr>`;
+            }
+
+            return documents.map(doc => {
+                const docBrandId = doc.brandId || currentUser.brandId;
+                const brand = fakeDatabase.brands[docBrandId];
+                const statusClass = doc.status === 'Processing' ? 'status-processing' : 'status-processed';
+                const statusIcon = doc.status === 'Processing' ? 'fa-solid fa-spinner fa-spin' : 'fa-solid fa-check-circle';
+
+                const adminBrandColumn = isAdminView ? `
+                    <td class="file-name" style="color: ${brand.primaryColor}; font-weight: 500;">${brand.name}</td>
+                ` : '';
+
+                return `
+                    <tr>
+                        <td class="file-name"><i class="fa-regular fa-file-lines"></i>${doc.name}</td>
+                        ${adminBrandColumn}
+                        <td>
+                            <span class="status-badge ${statusClass}">
+                                <i class="${statusIcon}"></i>${doc.status}
+                            </span>
+                        </td>
+                        <td>${doc.uploadDate || new Date().toISOString().split('T')[0]}</td>
+                        <td>${doc.extractedData?.vendorName || '<span style="color:#9ca3af;">N/A</span>'}</td>
+                        <td style="font-weight: 600; color: ${brand.primaryColor};">
+                            ${doc.extractedData?.invoiceTotal || '<span style="color:#9ca3af; font-weight: 400;">N/A</span>'}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+        
+        function renderDashboard() {
+            const brand = fakeDatabase.brands[currentUser.brandId];
+            const isAdmin = currentUser.role === 'administrator';
+            
+            let documentsToRender;
+            let tableHeaders;
+            let pageTitle, pageSubtitle, cardTitle;
+
+            if (isAdmin) {
+                pageTitle = brand.welcomeMessage;
+                pageSubtitle = 'Overview of all documents across all client subsidiaries.';
+                cardTitle = 'All Client Documents Overview';
+
+                documentsToRender = fakeDatabase.users
+                    .filter(user => user.role === 'client')
+                    .flatMap(user => user.documents.map(doc => ({...doc, brandId: user.brandId})))
+                    .sort((a, b) => new Date(b.uploadDate) - new Date(a.uploadDate));
+                
+                tableHeaders = `
+                    <th>File Name</th>
+                    <th>Subsidiary</th>
+                    <th>Status</th>
+                    <th>Upload Date</th>
+                    <th>Extracted Vendor</th>
+                    <th>Extracted Total</th>
+                `;
+            } else {
+                pageTitle = brand.welcomeMessage;
+                pageSubtitle = `Welcome back, ${currentUser.name}.`;
+                cardTitle = 'Your Documents';
+                documentsToRender = clientDocuments;
+                 tableHeaders = `
+                    <th>File Name</th>
+                    <th>Status</th>
+                    <th>Upload Date</th>
+                    <th>Extracted Vendor</th>
+                    <th>Extracted Total</th>
+                `;
+            }
+
+            app.innerHTML = `
+                <div class="dashboard-view">
+                    <header class="header" style="background-color: ${brand.primaryColor};">
+                        <div class="header-content">
+                             <img src="${brand.logo}" alt="${brand.name} Logo" style="height: 40px;">
+                            <button id="logoutBtn" class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i>Logout</button>
+                        </div>
+                    </header>
+                    <main class="main-content">
+                        <div class="welcome-header">
+                            <h1>${pageTitle}</h1>
+                            <p>${pageSubtitle}</p>
+                        </div>
+
+                        <div class="content-card">
+                            <div class="card-header">
+                                <h2>${cardTitle}</h2>
+                                ${!isAdmin ? `
+                                    <div>
+                                        <input type="file" id="fileUpload" class="hidden" accept=".pdf,.xlsx,.csv,.doc,.docx">
+                                        <button id="uploadBtn" class="upload-btn" style="background-color: ${brand.highlightColor};">
+                                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                                            <span>Upload Invoice</span>
+                                        </button>
+                                    </div>
+                                ` : ''}
+                            </div>
+                            <div class="table-wrapper">
+                                <table class="doc-table">
+                                    <thead><tr>${tableHeaders}</tr></thead>
+                                    <tbody>${renderDocumentTable(documentsToRender, isAdmin)}</tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </main>
+                </div>
+            `;
+
+            document.getElementById('logoutBtn').addEventListener('click', handleLogout);
+            if (!isAdmin) {
+                const uploadBtn = document.getElementById('uploadBtn');
+                const fileUpload = document.getElementById('fileUpload');
+                uploadBtn.addEventListener('click', () => fileUpload.click());
+                fileUpload.addEventListener('change', handleFileUpload);
+                
+                uploadBtn.onmouseover = () => uploadBtn.style.backgroundColor = brand.buttonHoverColor;
+                uploadBtn.onmouseout = () => uploadBtn.style.backgroundColor = brand.highlightColor;
+            }
+        }
+        
+        function renderApp() {
+            if (currentUser) {
+                renderDashboard();
+            } else {
+                renderLoginScreen();
+            }
+        }
+
+        // --- INITIAL RENDER ---
+        renderApp();
+    });
+    </script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
